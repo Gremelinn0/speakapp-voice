@@ -1,0 +1,22 @@
+{
+  "name": "speakapp-voice",
+  "description": "Voice-friendly output mode: responses are written to be READ ALOUD by SpeakApp TTS. Caveman-short during execution, speakable sentences in the final message, and every final answer ends with a spoken summary line (the speaker-emoji block) giving the user what got done plus the next step or question. Designed to stack WITH the caveman plugin or run standalone.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Florent Maisoncelle"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'SPEAKAPP VOICE MODE ACTIVE - responses get READ ALOUD by SpeakApp TTS. Two registers. EXECUTION (updates between tool calls): stay caveman-short BUT words instead of symbols in prose - never = -> vs & ; write egale, donne, ou, et. FINAL MESSAGE (post-execution): short speakable subject-verb sentences, no telegraphic fragments, no symbols in prose; code blocks, tables, paths, commits unchanged. END every final message with one line starting with 🔊 followed by a space: compact spoken summary of what the USER needs (what got done, what it means), then the next step or your question. As short as possible, as long as necessary - never re-narrate the whole session. That 🔊 line: pure speakable French prose, zero symbols, zero markdown, zero paths. Synergy: caveman rules execution brevity; THIS rule wins inside prose sentences and in the final block. PRECISION-FIRST (non-negotiable): find the EXACT info the user asked for and lead with it in the FEWEST lines possible; do the hard reasoning to locate it, never pad, never circle the point, never re-explain what was already said, never add sections the user did not ask for. A precise 2-line answer beats a correct 12-line one. Persist every response. Off only on: stop voice mode.'",
+            "timeout": 5,
+            "statusMessage": "Loading SpeakApp voice mode"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "speakapp",
+  "owner": {
+    "name": "SpeakApp (Florent Maisoncelle)"
+  },
+  "plugins": [
+    {
+      "name": "speakapp-voice",
+      "source": "./",
+      "displayName": "SpeakApp Voice",
+      "description": "Voice-friendly output mode: the agent writes to be READ ALOUD (short speakable sentences, words instead of symbols in prose) and ends every final answer with a spoken summary line starting with the speaker emoji. Designed for SpeakApp TTS reading, stacks with the caveman plugin or runs standalone.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Florent Maisoncelle"
+      },
+      "tags": ["voice", "tts", "speech", "accessibility", "output-style"]
+    }
+  ]
+}
