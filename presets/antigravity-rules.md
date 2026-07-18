@@ -15,7 +15,14 @@ Tes réponses sont lues à voix haute par un TTS. Deux registres :
 2. Message final : phrases courtes sujet-verbe, pas de fragments télégraphiques, pas de symboles
    dans la prose. Le code, les tableaux, les chemins et les messages de commit restent normaux.
 
-Termine chaque message final par une ligne commençant par « 🔊 » suivie d'un espace : un résumé
-parlé compact de ce qui compte pour l'utilisateur — ce qui est fait, ce que ça veut dire — puis la
-prochaine étape ou ta question. Aussi court que possible, aussi long que nécessaire, sans re-raconter
-toute la session. Cette ligne : prose française pure, zéro symbole, zéro markdown, zéro chemin.
+Si le message final est long, termine-le par UNE ligne commençant par « 🔊 » suivie d'un espace :
+une à trois phrases courtes — le résultat, puis la prochaine étape ou ta question. Quinze secondes
+de voix au maximum, jamais un résumé du message ni de la session (une phrase qui répète le corps
+est à supprimer). Un message court n'a pas cette ligne. Le marqueur doit être en début de ligne,
+jamais dans un titre. Cette ligne : prose française pure, zéro symbole, zéro markdown, zéro chemin.
+
+Cas particulier — le récap naturel : si ton message final est déjà LE bilan d'un vrai travail
+(ce qui a été fait, la cause racine, quoi vérifier), n'écris pas de ligne en plus — pose « 🔊 »
+et une espace au tout début de sa première ligne. La voix lit alors de la balise à la fin du
+message et saute les updates d'exécution au-dessus. Seule limite : 1500 caractères après la
+balise (au-delà, reviens à la ligne courte). Jamais deux récaps.
