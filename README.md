@@ -55,12 +55,13 @@ Trois cas, jamais deux récaps :
 
 ## La convention « 🔊 » (contrat avec l'app)
 
-Le bloc oral commence par `🔊 ` en début de ligne, en fin de message. **Contrat strict côté code**
-(`extract_voice_block()`, prouvé au banc 2026-07-16) : le marqueur n'est reconnu qu'en **début de
-ligne** (éventuellement après une puce `-`/`*` ou un chevron `>`) — **jamais dans un titre `##` ni en
-gras** — et un bloc de plus de **1500 caractères est jeté EN SILENCE** (garde anti-🔊-décoratif
-`VOICE_BLOCK_MAX_LEN`) : l'app retombe alors sur la lecture complète sans prévenir. Viser ~15 secondes
-(1 à 3 phrases) rend cette limite sans objet. Phase 1 : le nettoyeur lit toute
+Le bloc oral commence par `🔊 ` en début de ligne (le récap balisé, en fin de message ou en tête
+de bilan). **Contrat côté code** (`extract_voice_block()`, banc 2026-07-16, élargi v3.5 2026-07-19) :
+le marqueur est reconnu en **début de ligne** — puce `-`/`*`, chevron `>`, **titre `##` ou gras
+tolérés DEVANT le marqueur** (dièses et étoiles exclus du bloc lu — `## 🔊 Bilan` est le geste
+naturel d'un agent qui titre son bilan, le capteur le capte depuis v3.5). Un bloc de plus de
+**1500 caractères est jeté EN SILENCE** (garde anti-🔊-décoratif `VOICE_BLOCK_MAX_LEN`) : l'app
+retombe alors sur la lecture complète sans prévenir. Phase 1 : le nettoyeur lit toute
 la réponse comme avant — le bloc 🔊 est simplement du texte parlé propre qui arrive en dernier.
 **Phase 2 ✅ LIVRÉE côté app (2026-07-10)** : toggle opt-in `lecture_voice_block_only` « ne lire QUE
 le bloc 🔊 quand il existe » (défaut OFF ; clé synchronisée cross-PC depuis 2026-07-16) — résumé gratuit, zéro Mistral,
