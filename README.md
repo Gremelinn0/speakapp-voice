@@ -1,8 +1,7 @@
 # speakapp-voice — le mode « écrit pour l'oreille »
 
-> Décision Florent 2026-07-10 (session 📖 LGM-CHROME — SHADOW MISTRAL, brainstorm /product-brainstorming).
-> Verbatim : *« l'idéal serait que tu sois en mode caveman pour l'exécution et en mode "speak app" pour le
-> post-exécution (sans paraphraser toute la session) »* + *« il faut que ce soit un plugin »*.
+> L'idée d'origine : être **bref pendant l'exécution**, et **écrire pour l'oreille** dans le message
+> final — sans paraphraser toute la session.
 
 ## Le problème
 
@@ -47,8 +46,8 @@ Trois cas, jamais deux récaps :
 > Historique : v1 exigeait une ligne 🔊-résumé à CHAQUE message → doublons à l'écoute (abrogée
 > 2026-07-16, « il n'y a qu'une seule trame »). v2 demandait une « prose parlée complète portant
 > chaque fait utile » → paraphrase d'une minute, coût tokens, info utile noyée. Abrogée 2026-07-17
-> (Florent : *« même une minute ça ne sert à rien — sinon tu ne fais que paraphraser, ça coûte des
-> tokens pour rien et on passe à côté des informations utiles »*). v3 (2026-07-17) a durci le
+> (le constat : même une minute de récap ne sert à rien si ce n'est qu'une paraphrase — ça coûte des
+> tokens et l'information utile s'y noie). v3 (2026-07-17) a durci le
 > seuil et la précision mais avait ÉCLIPSÉ le balisage du récap existant — restauré en v3.3
 > (2026-07-18, exemple Kimi CLI : « il suffirait de mettre le petit symbole à partir du moment
 > où il a dit Kimi CLI »).
@@ -69,7 +68,7 @@ lectures plus courtes, moins d'embouteillage dans la file multi-sessions. Implé
 unique `extract_voice_block()` (`tools/shadow_cleaner/deterministic_cleaner.py`) consommée au point
 unique `on_done_event` (orchestrateur lecture) → couvre LC + LG + toutes plateformes, `event_type=done`
 seulement (plans/questions toujours entiers). Fallback permanent : pas de bloc → le nettoyeur lit tout
-(aucune dépendance dure). Détails : `memory/features/chat-reader.md § DS-2026-07-10-VOICE-BLOCK-CAPTEUR`.
+(aucune dépendance dure).
 
 ## Synergie avec le plugin caveman
 
@@ -79,15 +78,23 @@ Désactivation : dire « stop voice mode ».
 
 ## Installation
 
-- **Ce PC (Florent)** : hook SessionStart déjà câblé dans `~/.claude/settings.json` (texte identique
-  à celui du `plugin.json`). Pour mettre à jour le texte : éditer `plugin.json` ICI (source canonique),
-  puis recopier dans le hook settings.json.
-- **Autre PC / associé** : recopier le bloc hook SessionStart de `.claude-plugin/plugin.json` dans
-  `~/.claude/settings.json` → `hooks.SessionStart`, ou installer le plugin quand il sera publié en
-  marketplace (roadmap V2, `memory/roadmap/roadmap.md §4`).
-- **Users SaaS (distribution)** : cadrage phase 1 fait 2026-07-10 — matrice vérifiée par outil +
-  page Réglages « La voix de ton IA » + repo public dédié →
-  `memory/_strategic/speakapp-voice-distribution-cadrage-2026-07-10.md` (à valider Florent avant dev).
+```
+/plugin marketplace add Gremelinn0/productivity-speakapp-voice
+/plugin install speakapp-voice
+```
+
+Puis, une fois :
+
+```
+/speakapp-voice-setup
+```
+
+**Les hooks font tout le travail** — ils sont déclarés dans `.claude-plugin/plugin.json` et
+s'activent seuls à chaque session, sans rien à configurer. La commande de setup sert à **vérifier
+qu'ils tirent vraiment**, et à répondre au « pourquoi ça ne change rien ».
+
+**Installation manuelle** (sans passer par le plugin) : recopier les blocs `hooks.SessionStart` et
+`hooks.UserPromptSubmit` de `.claude-plugin/plugin.json` dans ton `~/.claude/settings.json`.
 - **Applis à règles** (AntiGravity, Cursor…) : `presets/antigravity-rules.md`.
 - **Applis sans règles** (ChatGPT, Gemini, claude.ai web) : `presets/custom-instructions-fr.md`
   à coller dans les instructions personnalisées.

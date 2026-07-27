@@ -1,4 +1,5 @@
 {
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "speakapp",
   "owner": {
     "name": "SpeakApp (Florent Maisoncelle)"
@@ -13,7 +14,14 @@
       "author": {
         "name": "Florent Maisoncelle"
       },
-      "tags": ["voice", "tts", "speech", "accessibility", "output-style"]
+      "tags": [
+        "voice",
+        "tts",
+        "speech",
+        "accessibility",
+        "output-style"
+      ],
+      "category": "productivity"
     }
   ]
 }
