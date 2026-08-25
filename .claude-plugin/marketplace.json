@@ -4,6 +4,10 @@
   "owner": {
     "name": "SpeakApp (Florent Maisoncelle)"
   },
+  "metadata": {
+    "description": "Mode de sortie vocal pour Claude Code : l'agent ecrit pour etre LU A VOIX HAUTE, et finit par une ligne de resume parlee.",
+    "version": "0.1.0"
+  },
   "plugins": [
     {
       "name": "speakapp-voice",
